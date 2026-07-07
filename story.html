@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Data Story | Heart Disease Analysis</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+</head>
+<body>
+
+<nav class="navbar" id="nav">
+  <a href="index.html" class="brand">
+    <span class="logo">❤️</span><span class="txt">Heart<span>Viz</span></span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="dashboard.html">Dashboard</a></li>
+    <li><a href="story.html" class="active">Story</a></li>
+    <li><a href="about.html">About</a></li>
+  </ul>
+</nav>
+
+<div class="page-header" style="background:linear-gradient(135deg,#0f172a 0%,#4c1d95 100%);">
+  <div class="ph-badge">📖 Guided Data Story</div>
+  <h1>5-Scene Heart Disease Narrative</h1>
+  <p>Navigate through our guided analysis — from patient overview to actionable conclusions</p>
+</div>
+
+<section class="section" style="padding:36px 48px 56px;">
+  <div class="story-wrap">
+
+    <!-- PROGRESS BAR -->
+    <div class="progress-bar-wrap"><div class="progress-bar" id="pBar" style="width:20%;"></div></div>
+
+    <!-- SCENE TABS -->
+    <div class="scene-tabs">
+      <button class="scene-tab active" onclick="go(1)"><span class="tab-num">1</span>Overview</button>
+      <button class="scene-tab"        onclick="go(2)"><span class="tab-num">2</span>Demographics</button>
+      <button class="scene-tab"        onclick="go(3)"><span class="tab-num">3</span>Risk Factors</button>
+      <button class="scene-tab"        onclick="go(4)"><span class="tab-num">4</span>Comparison</button>
+      <button class="scene-tab"        onclick="go(5)"><span class="tab-num">5</span>Conclusion</button>
+    </div>
+
+    <!-- ── SCENE 1 ── -->
+    <div class="scene active" id="s1">
+      <div class="scene-card">
+        <div class="scene-num">SCENE 1 OF 5 · PROJECT OVERVIEW</div>
+        <h2>Why Analyze Heart Disease?</h2>
+        <p>Heart disease is one of the world's leading causes of death. Lifestyle changes, poor diet, and lack of physical activity continue to drive up risk. Despite medical advances, <strong>prevention and early detection</strong> remain the most effective tools.</p>
+        <p>This project analyzes the <strong>UCI Cleveland Heart Disease Dataset</strong> — 302 de-identified patient records — to build interactive dashboards that reveal risk patterns and support healthcare decision-making.</p>
+        <div class="insight-box">
+          <h4>📌 Key Dataset Facts</h4>
+          <ul class="insight-list">
+            <li>302 patients from UCI Cleveland Heart Disease Database</li>
+            <li>14 clinical features: age, sex, cholesterol, BP, heart rate & more</li>
+            <li>54.3% of patients (164) diagnosed with heart disease</li>
+            <li>Patients aged 29–77, average age 54.4 years</li>
+            <li>Tools: Python, MySQL, Chart.js, HTML/CSS/JS, GitHub Pages</li>
+          </ul>
+        </div>
+      </div>
+      <div class="scene-chart-card">
+        <h3>Dataset: Disease vs No Disease</h3>
+        <canvas id="sc1"></canvas>
+      </div>
+    </div>
+
+    <!-- ── SCENE 2 ── -->
+    <div class="scene" id="s2">
+      <div class="scene-card">
+        <div class="scene-num">SCENE 2 OF 5 · PATIENT DEMOGRAPHICS</div>
+        <h2>Who Are the Patients?</h2>
+        <p>Understanding <em>who</em> the patients are is the critical first step. The dataset spans patients aged 29–77, with an average of 54.4 years. There are 206 males and 96 females.</p>
+        <p>Interestingly, while males outnumber females in the dataset, the <strong>disease rate among females is significantly higher</strong> — 75% of female patients have heart disease, compared to 45% of males.</p>
+        <div class="insight-box">
+          <h4>📌 Demographic Insights</h4>
+          <ul class="insight-list">
+            <li>Age range: 29 – 77 years · Average: 54.4 years</li>
+            <li>Males: 206 (68%) · Females: 96 (32%)</li>
+            <li>Female disease rate: 72/96 = 75%</li>
+            <li>Male disease rate: 92/206 = 45%</li>
+            <li>51–60 age group: highest total patient count (129)</li>
+          </ul>
+        </div>
+      </div>
+      <div class="scene-chart-card">
+        <h3>Gender × Disease Status</h3>
+        <canvas id="sc2"></canvas>
+      </div>
+    </div>
+
+    <!-- ── SCENE 3 ── -->
+    <div class="scene" id="s3">
+      <div class="scene-card">
+        <div class="scene-num">SCENE 3 OF 5 · RISK FACTOR ANALYSIS</div>
+        <h2>What Drives Heart Disease?</h2>
+        <p><strong>Chest pain type</strong> is one of the most telling indicators. Patients with <em>atypical angina</em> (cp=1) show an 82% disease rate — higher than typical angina patients. This challenges the assumption that obvious chest pain means higher risk.</p>
+        <p>Cholesterol, blood pressure, and thalassemia type all interact as compounding factors. High BP combined with reversible defect thalassemia creates the highest-risk profile in this dataset.</p>
+        <div class="insight-box">
+          <h4>📌 Risk Factor Insights</h4>
+          <ul class="insight-list">
+            <li>Atypical Angina (cp=1): 41 disease, only 9 no-disease — 82% rate</li>
+            <li>Asymptomatic (cp=3): 16 disease, 7 no-disease — 70% rate</li>
+            <li>Reversible defect thalassemia most common in disease group</li>
+            <li>Avg cholesterol: 251 mg/dl (disease) vs 241 mg/dl (no disease)</li>
+            <li>Exercise-induced angina in 37% of disease patients</li>
+          </ul>
+        </div>
+      </div>
+      <div class="scene-chart-card">
+        <h3>Chest Pain Type — Disease Breakdown</h3>
+        <canvas id="sc3"></canvas>
+      </div>
+    </div>
+
+    <!-- ── SCENE 4 ── -->
+    <div class="scene" id="s4">
+      <div class="scene-card">
+        <div class="scene-num">SCENE 4 OF 5 · DISEASE VS NO DISEASE</div>
+        <h2>Side-by-Side Comparison</h2>
+        <p>Direct comparison reveals a dramatic difference in <strong>maximum heart rate</strong>. Patients without heart disease achieve an average of 159 bpm during exercise, versus only 139 bpm for disease patients — a 20 bpm gap indicating lower cardiovascular efficiency.</p>
+        <p>ST depression, exercise angina, and thalassemia type further distinguish the two groups. <strong>Cholesterol alone is not a reliable predictor</strong> — some high-cholesterol patients are healthy while moderate-cholesterol patients have disease.</p>
+        <div class="insight-box">
+          <h4>📌 Comparison Insights</h4>
+          <ul class="insight-list">
+            <li>Avg Max HR: Disease = 139 bpm vs No Disease = 159 bpm</li>
+            <li>ST Depression: Disease = 1.57 vs No Disease = 0.59</li>
+            <li>Avg BP: Disease = 134 mmHg vs No Disease = 129 mmHg</li>
+            <li>Exercise angina: 37% disease vs 11% no-disease</li>
+            <li>Reversible defect thal: 82% in disease, 38% in no-disease</li>
+          </ul>
+        </div>
+      </div>
+      <div class="scene-chart-card">
+        <h3>Avg Max Heart Rate by Age Group</h3>
+        <canvas id="sc4"></canvas>
+      </div>
+    </div>
+
+    <!-- ── SCENE 5 ── -->
+    <div class="scene" id="s5">
+      <div class="scene-card">
+        <div class="scene-num">SCENE 5 OF 5 · CONCLUSION & INSIGHTS</div>
+        <h2>Key Findings & Takeaways</h2>
+        <p>This analysis proves that data visualization transforms raw clinical records into actionable intelligence. The most powerful predictors of heart disease in this dataset are <strong>chest pain type, max heart rate, exercise angina, and ST depression</strong> — not just cholesterol.</p>
+        <p>Healthcare providers can use these dashboards to identify high-risk patients earlier, and policymakers can target prevention resources toward middle-aged adults (40–60) who represent the highest-risk demographic in this study.</p>
+        <div class="insight-box">
+          <h4>✅ Project Achievements</h4>
+          <ul class="insight-list">
+            <li>302 patient records · 14 features · 54.3% disease rate identified</li>
+            <li>8 interactive visualizations with live 4-filter dashboard</li>
+            <li>MySQL database with 15+ SQL queries and 6 calculated fields</li>
+            <li>Python data prep: duplicate removal, validation, 6 derived columns</li>
+            <li>5-scene guided story built and deployed on GitHub Pages</li>
+            <li>Complete project documentation — 12-section Word report</li>
+          </ul>
+        </div>
+      </div>
+      <div class="scene-chart-card">
+        <h3>Relative Impact of Risk Factors</h3>
+        <canvas id="sc5"></canvas>
+      </div>
+    </div>
+
+    <!-- NAV BUTTONS -->
+    <div class="scene-nav-btns">
+      <button id="btnPrev" onclick="prev()" disabled>← Previous</button>
+      <span id="sceneLabel" style="font-size:0.85rem;color:var(--muted);font-weight:600;">Scene 1 of 5</span>
+      <button id="btnNext" onclick="next()">Next →</button>
+    </div>
+
+  </div>
+</section>
+
+<footer class="footer">
+  <strong>Heart Disease Analysis</strong> &nbsp;·&nbsp; NASSCOM Internship &nbsp;·&nbsp; ICFAI University Jaipur<br/>
+  <span style="font-size:0.78rem;color:rgba(255,255,255,0.35);">Team: Jyoti Sharma · Ravi Saini · Vishal Kumawat · Shyanu Rajput · Rohit Sharma</span>
+</footer>
+
+<script src="js/data.js"></script>
+<script>
+Chart.defaults.font.family = 'Poppins, sans-serif';
+const _sc = {};
+function mkSC(id, cfg) { if(_sc[id])_sc[id].destroy(); _sc[id]=new Chart(document.getElementById(id),cfg); }
+
+let cur = 1;
+const total = 5;
+
+function go(n) {
+  document.querySelectorAll('.scene').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.scene-tab').forEach(b=>b.classList.remove('active'));
+  document.getElementById('s'+n).classList.add('active');
+  document.querySelectorAll('.scene-tab')[n-1].classList.add('active');
+  cur = n;
+  document.getElementById('pBar').style.width = (n/total*100)+'%';
+  document.getElementById('sceneLabel').textContent = `Scene ${n} of ${total}`;
+  document.getElementById('btnPrev').disabled = n===1;
+  document.getElementById('btnNext').disabled = n===total;
+  draw(n);
+}
+
+function next() { if(cur<total) go(cur+1); }
+function prev() { if(cur>1) go(cur-1); }
+
+function draw(n) {
+  const anim = {duration:1000,easing:'easeOutQuart'};
+  const legOpts = {position:'bottom',labels:{usePointStyle:true,font:{family:'Poppins',size:10},padding:14}};
+  const scOpts = {responsive:true,maintainAspectRatio:true,animation:anim,
+    plugins:{legend:legOpts,tooltip:{padding:10,cornerRadius:8,titleFont:{family:'Poppins',size:11,weight:'700'},bodyFont:{family:'Poppins',size:10}}},
+    scales:{x:{grid:{display:false},ticks:{font:{family:'Poppins',size:9},color:'#94a3b8'}},
+            y:{grid:{color:'rgba(0,0,0,0.04)'},ticks:{font:{family:'Poppins',size:9},color:'#94a3b8'},beginAtZero:true}}};
+
+  if(n===1){
+    mkSC('sc1',{type:'doughnut',data:{labels:['Heart Disease (164)','No Disease (138)'],datasets:[{data:[164,138],backgroundColor:['#e11d48','#0f172a'],borderWidth:4,borderColor:'#fff',hoverOffset:12}]},
+      options:{responsive:true,cutout:'65%',animation:anim,plugins:{legend:legOpts}}});
+  } else if(n===2){
+    mkSC('sc2',{type:'bar',data:{labels:['Male','Female'],datasets:[
+      {label:'Heart Disease',data:[92,72],backgroundColor:'#e11d48',borderRadius:10,borderSkipped:false},
+      {label:'No Disease',   data:[114,24],backgroundColor:'#0f172a',borderRadius:10,borderSkipped:false}
+    ]},options:scOpts});
+  } else if(n===3){
+    mkSC('sc3',{type:'bar',data:{labels:['Typical Angina','Atypical Angina','Non-Anginal','Asymptomatic'],datasets:[
+      {label:'Heart Disease',data:[39,41,68,16],backgroundColor:'rgba(225,29,72,0.85)',borderRadius:8,borderSkipped:false},
+      {label:'No Disease',   data:[104,9,18,7],backgroundColor:'rgba(15,23,42,0.75)',borderRadius:8,borderSkipped:false}
+    ]},options:scOpts});
+  } else if(n===4){
+    mkSC('sc4',{type:'bar',data:{labels:['Below 40','40–50','51–60','Above 60'],datasets:[
+      {label:'Disease — Avg Max HR',  data:[152,143,137,131],backgroundColor:'rgba(225,29,72,0.85)',borderRadius:8,borderSkipped:false},
+      {label:'Healthy — Avg Max HR', data:[168,165,157,152],backgroundColor:'rgba(16,185,129,0.85)',borderRadius:8,borderSkipped:false}
+    ]},options:{...scOpts,scales:{...scOpts.scales,y:{...scOpts.scales.y,beginAtZero:false,min:100}}}});
+  } else if(n===5){
+    mkSC('sc5',{type:'bar',
+      data:{labels:['Chest Pain Type','Max Heart Rate','Exercise Angina','ST Depression','Thalassemia Type','Age Group','Blood Pressure','Gender'],
+            datasets:[{label:'Relative Importance (%)',
+              data:[82,78,71,68,65,58,52,45],
+              backgroundColor:['#e11d48','#be123c','#f59e0b','#f97316','#8b5cf6','#06b6d4','#10b981','#64748b'],
+              borderRadius:8, borderSkipped:false}]},
+      options:{...scOpts,indexAxis:'y',plugins:{legend:{display:false},tooltip:{padding:10,cornerRadius:8}},
+               scales:{x:{beginAtZero:true,max:100,grid:{color:'rgba(0,0,0,0.04)'},ticks:{font:{family:'Poppins',size:9},color:'#94a3b8'}},
+                       y:{grid:{display:false},ticks:{font:{family:'Poppins',size:9},color:'#64748b'}}}}});
+  }
+}
+
+go(1); // init
+</script>
+<script src="js/animations.js"></script>
+</body>
+</html>

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Heart Disease Analysis | NASSCOM Internship</title>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="nav">
+  <a href="index.html" class="brand">
+    <span class="logo">❤️</span>
+    <span class="txt">Heart<span>Viz</span></span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html" class="active">Home</a></li>
+    <li><a href="dashboard.html">Dashboard</a></li>
+    <li><a href="story.html">Story</a></li>
+    <li><a href="about.html">About</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-blob"></div>
+  <div class="hero-blob2"></div>
+  <div style="position:relative;z-index:1;">
+    <div class="hero-badge">🏫 NASSCOM IT-ITeS Internship &nbsp;·&nbsp; ICFAI University Jaipur &nbsp;·&nbsp; BCA</div>
+    <h1>Heart Disease Analysis<br/><span class="highlight">using Data Visualization</span></h1>
+    <p>Transforming 302 real patient health records into interactive dashboards to uncover risk factors, trends, and patterns that support better healthcare decision-making.</p>
+    <div class="hero-btns">
+      <a href="dashboard.html" class="btn btn-primary">📊 Open Dashboard</a>
+      <a href="story.html"     class="btn btn-glass">📖 Explore Story</a>
+    </div>
+    <div class="hero-stats">
+      <div class="h-stat"><div class="num">302</div><div class="lbl">Patients</div></div>
+      <div class="h-stat"><div class="num">54.3%</div><div class="lbl">Disease Rate</div></div>
+      <div class="h-stat"><div class="num">8</div><div class="lbl">Visualizations</div></div>
+      <div class="h-stat"><div class="num">14</div><div class="lbl">Features</div></div>
+      <div class="h-stat"><div class="num">5</div><div class="lbl">Story Scenes</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="section" style="background:#fff;">
+  <div class="section-header">
+    <div class="section-tag">Project Deliverables</div>
+    <div class="section-title">What This Project Covers</div>
+    <div class="section-sub">End-to-end data analysis pipeline — from raw CSV to interactive web dashboard</div>
+  </div>
+  <div class="features-grid">
+    <div class="feat-card anim up anim-d1">
+      <div class="feat-icon">🗃️</div>
+      <h3>Database & SQL</h3>
+      <p>UCI Heart Disease dataset stored in MySQL. 15+ SQL queries — SELECT, WHERE, GROUP BY, ORDER BY, COUNT, SUM, AVG — plus 6 calculated fields for risk scoring.</p>
+    </div>
+    <div class="feat-card anim up anim-d2">
+      <div class="feat-icon">🧹</div>
+      <h3>Data Preparation</h3>
+      <p>Python-powered cleaning script: duplicate removal, missing value validation, data-type checks, and 6 human-readable derived columns for richer Tableau labels.</p>
+    </div>
+    <div class="feat-card anim up anim-d3">
+      <div class="feat-icon">📊</div>
+      <h3>8 Unique Visualizations</h3>
+      <p>Bar charts, doughnut, pie, line, grouped-bar, KPI cards — all interactive with animated Chart.js rendering and live filter support.</p>
+      <a href="dashboard.html" class="feat-link">Open Dashboard →</a>
+    </div>
+    <div class="feat-card anim up anim-d4">
+      <div class="feat-icon">🖥️</div>
+      <h3>Responsive Dashboard</h3>
+      <p>4-filter interactive dashboard: Gender, Age Group, Disease Status, Chest Pain Type. All charts update live. Mobile and desktop optimised layout.</p>
+      <a href="dashboard.html" class="feat-link">View Charts →</a>
+    </div>
+    <div class="feat-card anim up anim-d5">
+      <div class="feat-icon">📖</div>
+      <h3>5-Scene Data Story</h3>
+      <p>Guided narrative: Overview → Demographics → Risk Factors → Disease Comparison → Conclusion. Each scene has a dedicated chart and key insights panel.</p>
+      <a href="story.html" class="feat-link">Read Story →</a>
+    </div>
+    <div class="feat-card anim up anim-d1" style="animation-delay:0.6s">
+      <div class="feat-icon">🌐</div>
+      <h3>Web Deployment</h3>
+      <p>Complete static web app — HTML, CSS, JavaScript — deployed on GitHub Pages. No backend needed. Works on any browser instantly.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SCENARIOS -->
+<section class="section">
+  <div class="section-header">
+    <div class="section-tag">Real-World Use Cases</div>
+    <div class="section-title">Who Benefits From This Analysis?</div>
+    <div class="section-sub">Three personas that represent real-world stakeholders</div>
+  </div>
+  <div class="scenario-grid">
+    <div class="scenario-card anim up anim-d1">
+      <div class="scenario-icon">🩺</div>
+      <h3>Dr. Sharma — Senior Cardiologist</h3>
+      <p>Uses the dashboard to analyze patient data by age, gender, BMI, and cholesterol to identify high-risk groups and design targeted prevention campaigns like weight management and smoking cessation programs.</p>
+    </div>
+    <div class="scenario-card s2 anim up anim-d2">
+      <div class="scenario-icon">🏛️</div>
+      <h3>Ramesh — Health Policy Official</h3>
+      <p>Studies heart disease trends across demographics to develop evidence-based public health policies — fitness programs in workplaces, stricter tobacco laws, and subsidies for healthier food access.</p>
+    </div>
+    <div class="scenario-card s3 anim up anim-d3">
+      <div class="scenario-icon">👩</div>
+      <h3>Anita — At-Risk Professional</h3>
+      <p>A 45-year-old with a family history of heart disease uses simplified dashboards to visualize her cholesterol, blood pressure, and lifestyle benchmarks, and take proactive health decisions.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section style="background:linear-gradient(135deg,var(--navy),#3b0a1e);padding:72px 48px;text-align:center;">
+  <div class="anim scale" style="max-width:600px;margin:0 auto;">
+    <div style="font-size:2.5rem;margin-bottom:16px;">❤️</div>
+    <h2 style="font-size:1.9rem;font-weight:800;color:#fff;margin-bottom:14px;letter-spacing:-0.4px;">Ready to Explore the Data?</h2>
+    <p style="color:rgba(255,255,255,0.65);font-size:1rem;line-height:1.7;margin-bottom:32px;">Jump into the interactive dashboard with 8 live charts, or follow the 5-scene guided story to uncover insights step by step.</p>
+    <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;">
+      <a href="dashboard.html" class="btn btn-primary">📊 Open Dashboard</a>
+      <a href="story.html"     class="btn btn-glass">📖 View Story</a>
+      <a href="about.html"     class="btn btn-glass">👥 Meet the Team</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <strong>Heart Disease Analysis using Data Visualization</strong><br/>
+  NASSCOM IT-ITeS Sector Skills Council <span class="divider">|</span> ICFAI University, Jaipur <span class="divider">|</span> BCA Program<br/>
+  <span style="font-size:0.8rem;color:rgba(255,255,255,0.35);">
+    Team: Jyoti Sharma &nbsp;·&nbsp; Ravi Saini &nbsp;·&nbsp; Vishal Kumawat &nbsp;·&nbsp; Shyanu Rajput &nbsp;·&nbsp; Rohit Sharma
+  </span>
+</footer>
+
+<script src="js/animations.js"></script>
+</body>
+</html>

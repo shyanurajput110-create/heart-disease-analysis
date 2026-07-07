@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>About | Heart Disease Analysis</title>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+
+<nav class="navbar" id="nav">
+  <a href="index.html" class="brand">
+    <span class="logo">❤️</span><span class="txt">Heart<span>Viz</span></span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="dashboard.html">Dashboard</a></li>
+    <li><a href="story.html">Story</a></li>
+    <li><a href="about.html" class="active">About</a></li>
+  </ul>
+</nav>
+
+<div class="page-header" style="background:linear-gradient(135deg,#0f172a,#065f46);">
+  <div class="ph-badge">👥 About This Project</div>
+  <h1>Project Background & Team</h1>
+  <p>Dataset details, tool stack, team members and their task assignments</p>
+</div>
+
+<section class="section" style="padding:40px 48px 56px;">
+  <div class="about-grid">
+
+    <!-- OBJECTIVE -->
+    <div class="about-card anim up">
+      <h2>🎯 Project Objective</h2>
+      <p>This project uses interactive data visualization techniques to analyze the UCI Cleveland Heart Disease Dataset. The goal is to transform 302 patient health records into actionable dashboards that highlight key risk factors, compare patient groups, and support better decision-making for healthcare providers, policymakers, and at-risk individuals.</p>
+    </div>
+
+    <!-- TEAM -->
+    <div class="about-card amber anim up">
+      <h2>👥 Team Members & Task Assignments</h2>
+      <div class="team-grid" style="margin-bottom:24px;">
+        <div class="member">
+          <div class="av">👩</div>
+          <div class="name">Jyoti Sharma</div>
+          <div class="role">Team Leader</div>
+        </div>
+        <div class="member">
+          <div class="av">👨</div>
+          <div class="name">Ravi Saini</div>
+          <div class="role">Dashboard & Data</div>
+        </div>
+        <div class="member">
+          <div class="av">👨</div>
+          <div class="name">Vishal Kumawat</div>
+          <div class="role">SQL & Web</div>
+        </div>
+        <div class="member">
+          <div class="av">👨</div>
+          <div class="name">Shyanu Rajput</div>
+          <div class="role">Visualizations</div>
+        </div>
+        <div class="member">
+          <div class="av">👨</div>
+          <div class="name">Rohit Sharma</div>
+          <div class="role">Story & Docs</div>
+        </div>
+      </div>
+
+      <!-- TASK CARDS PER MEMBER -->
+      <div style="display:grid;gap:16px;">
+        <!-- Jyoti -->
+        <div style="background:var(--bg);border-radius:12px;padding:18px;border-left:4px solid var(--amber);">
+          <div style="font-weight:700;color:var(--navy);font-size:0.88rem;margin-bottom:10px;">👩 Jyoti Sharma — Team Leader</div>
+          <div class="tasks-grid">
+            <div class="task-chip">Downloading the Dataset</div>
+            <div class="task-chip">Prepare Data for Visualization</div>
+            <div class="task-chip">Record Explanation Video</div>
+          </div>
+        </div>
+        <!-- Ravi -->
+        <div style="background:var(--bg);border-radius:12px;padding:18px;border-left:4px solid var(--red);">
+          <div style="font-weight:700;color:var(--navy);font-size:0.88rem;margin-bottom:10px;">👨 Ravi Saini — Dashboard & Data</div>
+          <div class="tasks-grid">
+            <div class="task-chip">Responsive Design of Dashboard</div>
+            <div class="task-chip">Amount of Data to DB</div>
+            <div class="task-chip">No. of Calculation Fields</div>
+          </div>
+        </div>
+        <!-- Vishal -->
+        <div style="background:var(--bg);border-radius:12px;padding:18px;border-left:4px solid var(--teal);">
+          <div style="font-weight:700;color:var(--navy);font-size:0.88rem;margin-bottom:10px;">👨 Vishal Kumawat — SQL & Web</div>
+          <div class="tasks-grid">
+            <div class="task-chip">Storing Data in DB & SQL Ops</div>
+            <div class="task-chip">Connect DB with Tableau</div>
+            <div class="task-chip">Dashboard & Story embed Flask</div>
+          </div>
+        </div>
+        <!-- Shyanu -->
+        <div style="background:var(--bg);border-radius:12px;padding:18px;border-left:4px solid var(--purple);">
+          <div style="font-weight:700;color:var(--navy);font-size:0.88rem;margin-bottom:10px;">👨 Shyanu Rajput — Visualizations</div>
+          <div class="tasks-grid">
+            <div class="task-chip">No. of Unique Visualizations</div>
+            <div class="task-chip">Utilization of Data Filters</div>
+            <div class="task-chip">No. of Visualizations/Graphs</div>
+          </div>
+        </div>
+        <!-- Rohit -->
+        <div style="background:var(--bg);border-radius:12px;padding:18px;border-left:4px solid var(--green);">
+          <div style="font-weight:700;color:var(--navy);font-size:0.88rem;margin-bottom:10px;">👨 Rohit Sharma — Story & Docs</div>
+          <div class="tasks-grid">
+            <div class="task-chip">No. of Scenes of Story</div>
+            <div class="task-chip">Publishing</div>
+            <div class="task-chip">Project Documentation</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DATASET -->
+    <div class="about-card green anim up">
+      <h2>📁 Dataset Details</h2>
+      <ul class="about-list green">
+        <li>Source: UCI Machine Learning Repository — Cleveland Heart Disease Database</li>
+        <li>File: heart_disease_dataset.csv / heart_disease_cleaned.csv</li>
+        <li>Total Records: 302 patients (1 duplicate removed from original 303)</li>
+        <li>Total Features: 14 original + 6 derived = 20 columns after cleaning</li>
+        <li>Missing Values: None</li>
+        <li>Heart Disease Cases: 164 patients (54.3%)</li>
+        <li>No Disease Cases: 138 patients (45.7%)</li>
+        <li>Male Patients: 206 · Female Patients: 96</li>
+        <li>Average Age: 54.4 years · Range: 29 to 77 years</li>
+        <li>Average Cholesterol: 246.5 mg/dl · Average BP: 131.6 mmHg</li>
+      </ul>
+    </div>
+
+    <!-- TOOLS -->
+    <div class="about-card purple anim up">
+      <h2>🛠️ Tools & Technologies</h2>
+      <ul class="about-list purple">
+        <li>Data Visualization: Chart.js 4.4 — 8 interactive animated charts</li>
+        <li>Database: MySQL Workbench — database: heart_disease_db</li>
+        <li>SQL Operations: SELECT, WHERE, GROUP BY, ORDER BY, COUNT, SUM, AVG</li>
+        <li>Data Preparation: Python 3 — csv and collections modules</li>
+        <li>Web Application: HTML5 · CSS3 (animations, glassmorphism) · Vanilla JS</li>
+        <li>Fonts: Google Fonts — Poppins family</li>
+        <li>Deployment: GitHub Pages — free static hosting</li>
+        <li>Version Control: Git + GitHub</li>
+      </ul>
+    </div>
+
+    <!-- DELIVERABLES -->
+    <div class="about-card anim up">
+      <h2>📊 Project Deliverables</h2>
+      <ul class="about-list">
+        <li>8 unique interactive visualizations with animated Chart.js rendering</li>
+        <li>5 KPI cards + 4 live interactive filters on the dashboard</li>
+        <li>5-scene guided Data Story with dedicated charts and insight panels</li>
+        <li>MySQL database with 15+ SQL queries and 6 calculated fields</li>
+        <li>Python data preparation script — cleaning, validation, derived columns</li>
+        <li>Complete web application deployed on GitHub Pages</li>
+        <li>Project Documentation — 12-section Word report with data dictionary</li>
+        <li>SQL Script file — full MySQL setup and all queries</li>
+      </ul>
+    </div>
+
+    <!-- ORG -->
+    <div class="about-card anim up" style="border-left-color:var(--teal);">
+      <h2>🏫 Organization</h2>
+      <ul class="about-list">
+        <li>Internship Program: NASSCOM IT-ITeS Sector Skills Council</li>
+        <li>University: ICFAI University, Jaipur</li>
+        <li>Academic Program: BCA (Bachelor of Computer Applications)</li>
+        <li>Project Category: Data Visualization & Business Intelligence</li>
+        <li>Team Size: 5 members · 1 Team Leader</li>
+        <li>Mentor: No Mentor Assigned</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<footer class="footer">
+  <strong>Heart Disease Analysis using Data Visualization</strong><br/>
+  NASSCOM IT-ITeS Sector Skills Council <span class="divider">|</span> ICFAI University, Jaipur <span class="divider">|</span> BCA Program<br/>
+  <span style="font-size:0.8rem;color:rgba(255,255,255,0.35);">Jyoti Sharma · Ravi Saini · Vishal Kumawat · Shyanu Rajput · Rohit Sharma</span>
+</footer>
+
+<script src="js/animations.js"></script>
+</body>
+</html>

@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Dashboard | Heart Disease Analysis</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+</head>
+<body>
+
+<nav class="navbar" id="nav">
+  <a href="index.html" class="brand">
+    <span class="logo">❤️</span><span class="txt">Heart<span>Viz</span></span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="dashboard.html" class="active">Dashboard</a></li>
+    <li><a href="story.html">Story</a></li>
+    <li><a href="about.html">About</a></li>
+  </ul>
+</nav>
+
+<div class="page-header">
+  <div class="ph-badge">📊 Interactive Dashboard</div>
+  <h1>Heart Disease Analysis Dashboard</h1>
+  <p>302 patients · 14 features · 8 unique visualizations · UCI Cleveland Dataset · Live filters</p>
+</div>
+
+<!-- FILTER BAR -->
+<div class="filter-bar">
+  <label>Filters:</label>
+  <select class="filter-select" id="fGender" onchange="render()">
+    <option value="all">👤 Gender: All</option>
+    <option value="1">♂ Male</option>
+    <option value="0">♀ Female</option>
+  </select>
+  <select class="filter-select" id="fAge" onchange="render()">
+    <option value="all">📅 Age: All</option>
+    <option value="b40">Below 40</option>
+    <option value="4050">40 – 50</option>
+    <option value="5160">51 – 60</option>
+    <option value="a60">Above 60</option>
+  </select>
+  <select class="filter-select" id="fStatus" onchange="render()">
+    <option value="all">🫀 Status: All</option>
+    <option value="1">Heart Disease</option>
+    <option value="0">No Disease</option>
+  </select>
+  <select class="filter-select" id="fCP" onchange="render()">
+    <option value="all">💔 Chest Pain: All</option>
+    <option value="0">Typical Angina</option>
+    <option value="1">Atypical Angina</option>
+    <option value="2">Non-Anginal</option>
+    <option value="3">Asymptomatic</option>
+  </select>
+  <button class="btn-reset" onclick="resetF()">↺ Reset</button>
+  <span class="filter-count" id="fCount">Showing all 302 patients</span>
+</div>
+
+<!-- MAIN CONTENT -->
+<section class="section" style="padding:28px 40px 48px;">
+  <div class="charts-wrap">
+
+    <!-- KPI ROW -->
+    <div class="kpi-row">
+      <div class="kpi-card"><div class="kpi-icon">👥</div><div class="kpi-num" id="kT">302</div><div class="kpi-lbl">Total Patients</div></div>
+      <div class="kpi-card"><div class="kpi-icon">🫀</div><div class="kpi-num" id="kD">164</div><div class="kpi-lbl">Heart Disease</div></div>
+      <div class="kpi-card"><div class="kpi-icon">📈</div><div class="kpi-num" id="kR">54.3%</div><div class="kpi-lbl">Disease Rate</div></div>
+      <div class="kpi-card"><div class="kpi-icon">♂</div><div class="kpi-num" id="kM">206</div><div class="kpi-lbl">Male</div></div>
+      <div class="kpi-card"><div class="kpi-icon">♀</div><div class="kpi-num" id="kF">96</div><div class="kpi-lbl">Female</div></div>
+    </div>
+
+    <!-- ROW 1 -->
+    <div class="chart-grid-2">
+      <div class="chart-box anim up anim-d1">
+        <div class="cb-head"><div><div class="cb-title">Disease by Age Group</div><div class="cb-sub">Patient count across 4 age groups</div></div><span class="cb-badge">Chart 1</span></div>
+        <canvas id="c1"></canvas>
+      </div>
+      <div class="chart-box anim up anim-d2">
+        <div class="cb-head"><div><div class="cb-title">Overall Disease Split</div><div class="cb-sub">Heart disease vs healthy proportion</div></div><span class="cb-badge">Chart 2</span></div>
+        <canvas id="c2"></canvas>
+      </div>
+    </div>
+
+    <!-- ROW 2 -->
+    <div class="chart-grid-2">
+      <div class="chart-box anim up anim-d1">
+        <div class="cb-head"><div><div class="cb-title">Gender vs Disease Status</div><div class="cb-sub">Male and female comparison</div></div><span class="cb-badge">Chart 3</span></div>
+        <canvas id="c3"></canvas>
+      </div>
+      <div class="chart-box anim up anim-d2">
+        <div class="cb-head"><div><div class="cb-title">Chest Pain Type Analysis</div><div class="cb-sub">4 chest pain types vs disease count</div></div><span class="cb-badge">Chart 4</span></div>
+        <canvas id="c4"></canvas>
+      </div>
+    </div>
+
+    <!-- ROW 3: full-width line -->
+    <div class="chart-full anim up">
+      <div class="chart-box">
+        <div class="cb-head"><div><div class="cb-title">Max Heart Rate Trend by Age</div><div class="cb-sub">How peak exercise heart rate declines with age — filtered patients</div></div><span class="cb-badge">Chart 5</span></div>
+        <canvas id="c5" style="max-height:220px;"></canvas>
+      </div>
+    </div>
+
+    <!-- ROW 4 -->
+    <div class="chart-grid-3">
+      <div class="chart-box anim up anim-d1">
+        <div class="cb-head"><div><div class="cb-title">Cholesterol Category</div><div class="cb-sub">Desirable / Borderline / High</div></div><span class="cb-badge">Chart 6</span></div>
+        <canvas id="c6"></canvas>
+      </div>
+      <div class="chart-box anim up anim-d2">
+        <div class="cb-head"><div><div class="cb-title">Blood Pressure Category</div><div class="cb-sub">Normal / Pre-Hypertension / Hypertension</div></div><span class="cb-badge">Chart 7</span></div>
+        <canvas id="c7"></canvas>
+      </div>
+      <div class="chart-box anim up anim-d3">
+        <div class="cb-head"><div><div class="cb-title">Thalassemia Type</div><div class="cb-sub">Blood disorder classification</div></div><span class="cb-badge">Chart 8</span></div>
+        <canvas id="c8"></canvas>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<footer class="footer">
+  <strong>Heart Disease Analysis</strong> &nbsp;·&nbsp; NASSCOM Internship &nbsp;·&nbsp; ICFAI University Jaipur<br/>
+  <span style="font-size:0.78rem;color:rgba(255,255,255,0.35);">Team: Jyoti Sharma · Ravi Saini · Vishal Kumawat · Shyanu Rajput · Rohit Sharma</span>
+</footer>
+
+<script src="js/data.js"></script>
+<script>
+Chart.defaults.font.family = 'Poppins, sans-serif';
+
+let fData = [...RAW];
+
+function filter() {
+  const g  = document.getElementById('fGender').value;
+  const a  = document.getElementById('fAge').value;
+  const s  = document.getElementById('fStatus').value;
+  const cp = document.getElementById('fCP').value;
+  fData = RAW.filter(r => {
+    if (g!=='all' && r[1]!==+g) return false;
+    if (s!=='all' && r[5]!==+s) return false;
+    if (cp!=='all'&& r[2]!==+cp) return false;
+    const ag=r[0];
+    if (a==='b40'  && ag>=40) return false;
+    if (a==='4050' && (ag<40||ag>50)) return false;
+    if (a==='5160' && (ag<51||ag>60)) return false;
+    if (a==='a60'  && ag<=60) return false;
+    return true;
+  });
+}
+
+function updateKPI() {
+  const t=fData.length, d=fData.filter(r=>r[5]===1).length;
+  document.getElementById('kT').textContent = t;
+  document.getElementById('kD').textContent = d;
+  document.getElementById('kR').textContent = t?(d/t*100).toFixed(1)+'%':'0%';
+  document.getElementById('kM').textContent = fData.filter(r=>r[1]===1).length;
+  document.getElementById('kF').textContent = fData.filter(r=>r[1]===0).length;
+  document.getElementById('fCount').textContent = `Showing ${t} patients`;
+}
+
+function grp(arr,keyFn,groups,targetVal){
+  const o={}; groups.forEach(g=>o[g]=0);
+  arr.forEach(r=>{const k=keyFn(r); if(k in o && r[5]===targetVal) o[k]++;});
+  return groups.map(g=>o[g]);
+}
+
+function getGrad(ctx,c1,c2){
+  const g=ctx.createLinearGradient(0,0,0,280);
+  g.addColorStop(0,c1); g.addColorStop(1,c2); return g;
+}
+
+function render() {
+  filter(); updateKPI();
+  const d=fData;
+  const ctx1=document.getElementById('c1').getContext('2d');
+  const ctx3=document.getElementById('c3').getContext('2d');
+  const ctx4=document.getElementById('c4').getContext('2d');
+  const ctx6=document.getElementById('c6').getContext('2d');
+  const ctx7=document.getElementById('c7').getContext('2d');
+
+  const sharedBar = {
+    animation:{duration:900,easing:'easeOutQuart'},
+    plugins:{legend:{position:'top',labels:{usePointStyle:true,font:{family:'Poppins',size:10},padding:12}}},
+    scales:{x:{grid:{display:false},ticks:{font:{family:'Poppins',size:9},color:'#94a3b8'}},
+            y:{grid:{color:'rgba(0,0,0,0.04)'},ticks:{font:{family:'Poppins',size:9},color:'#94a3b8'},beginAtZero:true}}
+  };
+
+  // C1 — Age Group
+  const ageLbls=['Below 40','40–50','51–60','Above 60'];
+  mkChart('c1',{type:'bar',data:{labels:ageLbls,datasets:[
+    {label:'Heart Disease',data:ageLbls.map(g=>d.filter(r=>ageGrp(r)===g&&r[5]===1).length),backgroundColor:getGrad(ctx1,'rgba(225,29,72,0.9)','rgba(190,18,60,0.5)'),borderRadius:8,borderSkipped:false},
+    {label:'No Disease',   data:ageLbls.map(g=>d.filter(r=>ageGrp(r)===g&&r[5]===0).length),backgroundColor:getGrad(ctx1,'rgba(15,23,42,0.85)','rgba(30,41,59,0.4)'),borderRadius:8,borderSkipped:false}
+  ]},options:{...sharedBar,responsive:true}});
+
+  // C2 — Doughnut
+  const dis=d.filter(r=>r[5]===1).length, nod=d.filter(r=>r[5]===0).length;
+  mkChart('c2',{type:'doughnut',data:{labels:['Heart Disease','No Disease'],datasets:[{data:[dis,nod],backgroundColor:['#e11d48','#0f172a'],hoverBackgroundColor:['#be123c','#1e293b'],borderWidth:4,borderColor:'#fff',hoverOffset:10}]},
+    options:{responsive:true,cutout:'68%',animation:{animateRotate:true,duration:1200},
+      plugins:{legend:{position:'bottom',labels:{usePointStyle:true,font:{family:'Poppins',size:11},padding:16}},
+               tooltip:{callbacks:{label:ctx=>`${ctx.label}: ${ctx.raw} (${(ctx.raw/(dis+nod)*100).toFixed(1)}%)`}}}}});
+
+  // C3 — Gender
+  mkChart('c3',{type:'bar',data:{labels:['Male','Female'],datasets:[
+    {label:'Heart Disease',data:[d.filter(r=>r[1]===1&&r[5]===1).length,d.filter(r=>r[1]===0&&r[5]===1).length],backgroundColor:getGrad(ctx3,'#e11d48','rgba(225,29,72,0.5)'),borderRadius:10,borderSkipped:false},
+    {label:'No Disease',   data:[d.filter(r=>r[1]===1&&r[5]===0).length,d.filter(r=>r[1]===0&&r[5]===0).length],backgroundColor:getGrad(ctx3,'#0f172a','rgba(15,23,42,0.4)'),borderRadius:10,borderSkipped:false}
+  ]},options:{...sharedBar,responsive:true}});
+
+  // C4 — Chest Pain
+  mkChart('c4',{type:'bar',data:{labels:['Typical Angina','Atypical Angina','Non-Anginal','Asymptomatic'],datasets:[
+    {label:'Heart Disease',data:[0,1,2,3].map(c=>d.filter(r=>r[2]===c&&r[5]===1).length),backgroundColor:getGrad(ctx4,'rgba(245,158,11,0.9)','rgba(217,119,6,0.5)'),borderRadius:8,borderSkipped:false},
+    {label:'No Disease',   data:[0,1,2,3].map(c=>d.filter(r=>r[2]===c&&r[5]===0).length),backgroundColor:getGrad(ctx4,'rgba(139,92,246,0.85)','rgba(109,40,217,0.4)'),borderRadius:8,borderSkipped:false}
+  ]},options:{...sharedBar,responsive:true}});
+
+  // C5 — Line: HR by age decade
+  const dec={}; d.forEach(r=>{const k=Math.floor(r[0]/5)*5; if(!dec[k])dec[k]=[]; dec[k].push(r[6]);});
+  const dK=Object.keys(dec).sort((a,b)=>+a-+b);
+  const dA=dK.map(k=>(dec[k].reduce((s,v)=>s+v,0)/dec[k].length).toFixed(1));
+  const ctxL=document.getElementById('c5').getContext('2d');
+  const lineGrad=ctxL.createLinearGradient(0,0,0,200);
+  lineGrad.addColorStop(0,'rgba(225,29,72,0.3)'); lineGrad.addColorStop(1,'rgba(225,29,72,0)');
+  mkChart('c5',{type:'line',data:{labels:dK.map(k=>`${k}-${+k+4}`),datasets:[{label:'Avg Max Heart Rate (bpm)',data:dA,borderColor:'#e11d48',backgroundColor:lineGrad,tension:0.5,fill:true,pointBackgroundColor:'#e11d48',pointBorderColor:'#fff',pointBorderWidth:2,pointRadius:5,pointHoverRadius:8}]},
+    options:{responsive:true,animation:{duration:1200},plugins:{legend:{position:'top',labels:{usePointStyle:true,font:{family:'Poppins',size:10}}}},
+    scales:{x:{grid:{display:false},ticks:{font:{family:'Poppins',size:9},color:'#94a3b8'}},y:{grid:{color:'rgba(0,0,0,0.04)'},ticks:{font:{family:'Poppins',size:9},color:'#94a3b8'},beginAtZero:false}}}});
+
+  // C6 — Cholesterol
+  const chLbls=['Desirable','Borderline','High'];
+  mkChart('c6',{type:'bar',data:{labels:chLbls,datasets:[
+    {label:'Heart Disease',data:['Desirable','Borderline High','High'].map(g=>d.filter(r=>cholCat(r)===g&&r[5]===1).length),backgroundColor:['rgba(225,29,72,0.85)','rgba(225,29,72,0.65)','rgba(225,29,72,0.45)'],borderRadius:8,borderSkipped:false},
+    {label:'No Disease',   data:['Desirable','Borderline High','High'].map(g=>d.filter(r=>cholCat(r)===g&&r[5]===0).length),backgroundColor:['rgba(15,23,42,0.85)','rgba(15,23,42,0.55)','rgba(15,23,42,0.3)'],borderRadius:8,borderSkipped:false}
+  ]},options:{...sharedBar,responsive:true}});
+
+  // C7 — BP
+  const bpLbls=['Normal','Pre-Hypert.','Hypertension'];
+  mkChart('c7',{type:'bar',data:{labels:bpLbls,datasets:[
+    {label:'Heart Disease',data:['Normal','Pre-Hypertension','Hypertension'].map(g=>d.filter(r=>bpCat(r)===g&&r[5]===1).length),backgroundColor:getGrad(ctx7,'rgba(6,182,212,0.85)','rgba(6,182,212,0.4)'),borderRadius:8,borderSkipped:false},
+    {label:'No Disease',   data:['Normal','Pre-Hypertension','Hypertension'].map(g=>d.filter(r=>bpCat(r)===g&&r[5]===0).length),backgroundColor:getGrad(ctx7,'rgba(16,185,129,0.85)','rgba(16,185,129,0.4)'),borderRadius:8,borderSkipped:false}
+  ]},options:{...sharedBar,responsive:true}});
+
+  // C8 — Thal Pie
+  const thLbls=['Normal','Fixed Defect','Reversible Defect'];
+  mkChart('c8',{type:'pie',data:{labels:thLbls,datasets:[{data:thLbls.map(g=>d.filter(r=>thalLbl(r)===g).length),backgroundColor:['#10b981','#e11d48','#8b5cf6'],hoverBackgroundColor:['#059669','#be123c','#7c3aed'],borderWidth:3,borderColor:'#fff',hoverOffset:8}]},
+    options:{responsive:true,animation:{animateRotate:true,duration:1200},plugins:{legend:{position:'bottom',labels:{usePointStyle:true,font:{family:'Poppins',size:10},padding:14}}}}});
+}
+
+function resetF(){
+  ['fGender','fAge','fStatus','fCP'].forEach(id=>document.getElementById(id).value='all');
+  render();
+}
+
+// Init
+render();
+</script>
+<script src="js/animations.js"></script>
+</body>
+</html>
